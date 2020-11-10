@@ -53,3 +53,43 @@ Making testing data is more straightforward than making training data. Only the 
 
 ### Hyper-parameters
 #### Preprocess configs
+ - image_dir: Path to original images. Used for both training and testing.
+ - label_dir: Path to part seg labels. Used for training.
+ - whole_mask_dir: Path to predicted whole ship masks. Need to be in original size. Used for testing.
+ - image_layout_dir: Path to store cropped ship images. Size 640 x 480. Used for both training and testing.
+ - label_layout_dir: Path to store txt files. Used for both training and testing.
+ - image_layout_aug_dir: Path to store augmented ship images. Size 640 x 480. Used for training.
+ - label_layout_aug_dir: Path to store augmented txt files. Used for training.
+
+#### Training configs
+ - keyword: The word to name saved checkpoints.
+ - ckpt: The dir to store saved checkpoints.
+ - pth: Full path to the checkpoint for resuming training. Set to `None` if training from scratch.
+ - backbone: The backbone encoder.
+ - no_rnn: Whether or not to apply a LSTM to smooth lines.
+ - img_dirs: List of paths to images. Usually it is `[image_layout_dir, image_layout_aug_dir]`.
+ - txt_dirs: List of paths to txts. Usually it is `[label_layout_dir, label_layout_aug_dir]`.
+ - train_val_split: A list with two integers specifying the number of partitions and partition number for validation.
+ - num_workers: Number of workers to load data.
+ - train_batch_size: Training batch size.
+ - val_batch_size: Validation batch size.
+ - epochs: Number of epochs.
+ - optim: Optimizer.
+ - lr: Learning rate.
+ - lr_pow: Power in poly to drop learning rate.
+ - warmup_lr: Staring learning rate for warm up.
+ - warmup_epochs: Number of warm up epochs.
+ - save_every: Number of epochs to save a checkpoint.
+
+#### Testing configs
+ - calc_loss: Whether or not to calculate loss. Only applicable when txt files contain real part labels.
+ - test_img_dir: Path to images. It should be like `image_layout_dir`.
+ - test_txt_dir: Path to txts. It should be like `label_layout_dir`.
+ - test_pth: Full path to the checkpoint for loading weights.
+ - pred_dir: The dir to store predicted txt files.
+ - test_num_workers: Number of workers to load data.
+ - test_batch_size: Test batch size.
+
+#### Postprocess configs
+There are two variables inheriting from above: `label_layout_dir` and `whole_mask_dir`.
+ - orisize_pred_dir: The dir to store part seg masks of original sizes.
