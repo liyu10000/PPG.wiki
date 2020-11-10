@@ -10,12 +10,12 @@ Overview: Apply image segmentation algorithms to detect the ship area in an imag
  - The input to the model is images with size 640 x 480.
  - The output of the model is the same to the input: predicted ship masks with size 640 x 480.
 
+### Training Data
+ - Currently we manually labeled 726 images, so we have 726 image & label pairs.
+
 ### Data Preprocessing
  - All raw images are resized to 640 x 480 before feeding to the UNet model. The ratio of image height to width is determined to represent the majority of aspect ratios of given images. 
  - For training, the ground truth whole ship labels should also be resized to the same as images.
-
-### Training Data
- - Currently we manually labeled 726 images, so we have 726 image & label pairs.
 
 ### Data Postprocessing
  - Raw outputs from the model have to be resized to the size of the original image.
