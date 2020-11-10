@@ -32,8 +32,8 @@ Overview: Apply image segmentation algorithms to detect the ship area in an imag
  - **num_workers**: Number of workers in loading data.
 
 #### Training configs
- - **image_dir**: Path to training images, or a list of paths.
- - **label_dir**: Path to training labels, or a list of paths.
+ - **image_dir**: Path to training images, or a list of paths. Should be images of size 640 x 480.
+ - **label_dir**: Path to training labels, or a list of paths. Should be whole ship masks of size 640 x 480.
  - **train_val_split**: A list with two integers specifying the number of partitions and partition number for validation.
  - **train_batch_size**: Train batch size.
  - **val_batch_size**: Validation batch size.
@@ -46,9 +46,9 @@ Overview: Apply image segmentation algorithms to detect the ship area in an imag
  - **resume_from**: The index of epoch to start counting epochs.
 
 #### Testing configs
- - **test_image_dir**: Path to testing images, or a list of paths.
+ - **test_image_dir**: Path to testing images, or a list of paths. Should be images of size 640 x 480.
  - **test_label_dir**: Path to testing labels, or a list of paths. Can also be `None` or `[]` if without labels.
  - **test_batch_size**: Test batch size.
  - **pred_dir**: The directory to store raw outputs of segmentation model. Note the predicted ship masks are of size 640 x 480.
- - **orisize_mask_dir**: The directory of the images or labels with original sizes.
+ - **orisize_mask_dir**: The directory of the images or labels with original sizes. It is used to infer original size of images.
  - **orisize_pred_dir**: The directory to store prediction outputs with original sizes.
